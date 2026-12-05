@@ -11,7 +11,7 @@ namespace BibliotecaMatrizes
             do
             {
                 Console.Clear();
-                Console.WriteLine("=== CALCULADORA DE MATRIZES ===");
+                Console.WriteLine("CALCULADORA DE MATRIZES");
                 Console.WriteLine("1. Ler e imprimir matriz");
                 Console.WriteLine("2. Multiplicar por um escalar");
                 Console.WriteLine("3. Somar duas matrizes");
@@ -20,14 +20,14 @@ namespace BibliotecaMatrizes
                 Console.WriteLine("6. Determinante (3x3)");
                 Console.WriteLine("7. Matriz Transposta");
                 Console.WriteLine("0. Sair");
-                Console.Write("Escolha uma opcao: ");
+                Console.Write("Escolha uma opcoa: ");
 
                 opcao = int.Parse(Console.ReadLine());
                 Console.WriteLine();
 
                 if (opcao == 1)
                 {
-                    Console.WriteLine("--- Leitura de Matriz ---");
+                    Console.WriteLine("Leitura de Matriz ");
                     Console.Write("Linhas: ");
                     int l = int.Parse(Console.ReadLine());
                     Console.Write("Colunas: ");
@@ -39,7 +39,7 @@ namespace BibliotecaMatrizes
                 }
                 else if (opcao == 2)
                 {
-                    Console.WriteLine("--- Multiplicacao por Escalar ---");
+                    Console.WriteLine(" Multiplicacao por Escalar ");
                     double[,] m = PedirMatrizGenerica();
                     Console.Write("Digite o valor do escalar: ");
                     double esc = double.Parse(Console.ReadLine());
@@ -50,7 +50,7 @@ namespace BibliotecaMatrizes
                 }
                 else if (opcao == 3)
                 {
-                    Console.WriteLine("--- Soma de Matrizes ---");
+                    Console.WriteLine(" Soma de Matrizes");
                     Console.WriteLine("Matriz A:");
                     double[,] a = PedirMatrizGenerica();
                     Console.WriteLine("Matriz B:");
@@ -65,7 +65,7 @@ namespace BibliotecaMatrizes
                 }
                 else if (opcao == 4)
                 {
-                    Console.WriteLine("--- Multiplicacao de Matrizes ---");
+                    Console.WriteLine(" Multiplicacao de Matrize");
                     Console.WriteLine("Matriz A:");
                     double[,] a = PedirMatrizGenerica();
                     Console.WriteLine("Matriz B:");
@@ -120,7 +120,7 @@ namespace BibliotecaMatrizes
 
                 if (opcao != 0)
                 {
-                    Console.WriteLine("\nPressione qualquer tecla para continuar...");
+                    Console.WriteLine("\nPrecione qualquer tecla para continuar...");
                     Console.ReadKey();
                 }
 
@@ -130,6 +130,7 @@ namespace BibliotecaMatrizes
         }
 
         // --- FUNÇÕES BÁSICAS CRIADAS POR JOELSON E RUI COSTA ---
+        // fizemos isto com ciclos for para ser mais facil de perceber
 
         public static double[,] LerMatriz(int linhas, int colunas)
         {
@@ -194,7 +195,7 @@ namespace BibliotecaMatrizes
 
             if (lA != lB || cA != cB)
             {
-                Console.WriteLine("Erro: As matrizes têm de ter o mesmo tamanho!");
+                Console.WriteLine("Erro: As matrizes tem de ter o mesmo tamanho!");
                 return null;
             }
 
@@ -203,12 +204,12 @@ namespace BibliotecaMatrizes
             {
                 for (int j = 0; j < cA; j++)
                 {
-                    resultado[i, j] = a[i, j]  + b[i, j]; // Corrigido por joelson
+                    resultado[i, j] = a[i, j] + b[i, j]; // Corrigido por joelson
                 }
             }
             return resultado;
         }
-            
+
         public static double[,] MultiplicarMatrizes(double[,] a, double[,] b)
         {
             int lA = a.GetLength(0), cA = a.GetLength(1);
@@ -216,7 +217,7 @@ namespace BibliotecaMatrizes
 
             if (cA != lB)
             {
-                Console.WriteLine("Erro: Colunas de A têm de ser iguais às linhas de B!");
+                Console.WriteLine("Erro: Colunas de A tem de ser iguais as linhas de B!");
                 return null;
             }
 
@@ -244,15 +245,15 @@ namespace BibliotecaMatrizes
         public static double[,] Inversa2x2(double[,] m)
         {
             double det = Determinante2x2(m);
-            if (det == 0) //  se o determinante for 0 o sistema  vai assumir que nao tem inversa
+            if (det == 0) // se o determinante for 0 o sistema vai assumir que nao tem inversa
             {
-                Console.WriteLine("Erro: O determinante é zero, logo não tem inversa.");
+                Console.WriteLine("Erro: O determinante e zero, logo nao tem inversa.");
                 return null;
             }
 
             double[,] adjunta = new double[,] {
-                {  m[1, 1], -m[0, 1] },
-                { -m[1, 0],  m[0, 0] }
+                { m[1, 1], -m[0, 1] },
+                { -m[1, 0], m[0, 0] }
             };
 
             return MultiplicarEscalar(adjunta, 1.0 / det);
@@ -265,8 +266,8 @@ namespace BibliotecaMatrizes
             double[,] sub2 = new double[,] { { m[1, 0], m[1, 2] }, { m[2, 0], m[2, 2] } };
             double[,] sub3 = new double[,] { { m[1, 0], m[1, 1] }, { m[2, 0], m[2, 1] } };
 
-            double det = (m[0, 0] * Determinante2x2(sub1)) 
-                       - (m[0, 1] * Determinante2x2(sub2)) 
+            double det = (m[0, 0] * Determinante2x2(sub1))
+                       - (m[0, 1] * Determinante2x2(sub2))
                        + (m[0, 2] * Determinante2x2(sub3));
 
             return det;
